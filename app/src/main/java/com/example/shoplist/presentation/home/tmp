@@ -1,0 +1,33 @@
+fun getActiveLists(allLists: List<ShoppingList>): List<ShoppingList> {
+
+    // Final result yaha store hoga
+    val activeLists = mutableListOf<ShoppingList>()
+
+    // Har shopping list par loop
+    for (list in allLists) {
+
+        var hasPendingItem = false
+
+        // Us list ke har item par loop
+        for (item in list.items) {
+
+            // Agar item unchecked hai
+            if (item.isChecked == false) {
+                hasPendingItem = true
+                break   // ek bhi mil gaya to enough
+            }
+        }
+
+        // Agar list me pending item mila
+        if (hasPendingItem) {
+            activeLists.add(list)
+        }
+
+        // Sirf 3 list hi chahiye
+        if (activeLists.size == 3) {
+            break
+        }
+    }
+
+    return activeLists
+}

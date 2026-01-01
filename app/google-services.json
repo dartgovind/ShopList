@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "531845509302",
+    "project_id": "shoplist-833cc",
+    "storage_bucket": "shoplist-833cc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:531845509302:android:ea60b48b865c426c0ff617",
+        "android_client_info": {
+          "package_name": "com.example.shoplist"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDr18RSTo9TAGLX2yRDeHhFj5dOQlxqsOI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
