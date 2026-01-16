@@ -8,6 +8,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -46,11 +48,24 @@ import kotlinx.coroutines.delay
 
 
 @Composable
-fun SplashScreen(navHostController: NavHostController) {
+fun SplashScreen(
+    navHostController: NavHostController,
+    isLoading: Boolean,
+    onFinish:()->Unit) {
 
-    LaunchedEffect(Unit) {
-        delay(4000)
-        navHostController.navigate(Routes.Onboarding1)
+    LaunchedEffect(isLoading) {
+        if(isLoading){
+            delay(4000)
+            navHostController.navigate(Routes.Onboarding1) {
+                popUpTo(Routes.SplashScreen) { inclusive = true }
+            }
+
+        }
+        else{
+            delay(4000)
+            onFinish()
+        }
+
     }
     Column(
         modifier = Modifier
@@ -79,7 +94,9 @@ fun SplashScreen(navHostController: NavHostController) {
         DotsLoadingAnimation()
         //--------Button Get Started-----------------
         Spacer(Modifier.height(50.dp))
-        GetStarted()
+        GetStarted({
+            navHostController.navigate(Routes.Onboarding1)
+        })
 
     }
 }
@@ -115,6 +132,7 @@ fun BouncingAnimation(content: @Composable () -> Unit) {
 
 
 //------------Shopping Card Box(UI)----------------------------
+@Preview(showBackground = true)
 @Composable
 fun CardImage() {
     Box(
@@ -195,11 +213,14 @@ private fun Dot(color: Color, size: Dp, scale: Float) {
 
 //--------Button Get Started-----------------------------------
 @Composable
-fun GetStarted() {
+fun GetStarted(onClick:()-> Unit) {
     Box(
         modifier = Modifier
             .height(50.dp)
             .width(170.dp)
+            .clickable{
+                onClick()
+            }
             .background(color = Color.White, shape = RoundedCornerShape(30.dp))
         , contentAlignment = Alignment.Center
     ){

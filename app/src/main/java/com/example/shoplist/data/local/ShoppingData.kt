@@ -10,7 +10,7 @@ val shoppingLists = listOf(
         date = "Today, Jan 15",
         items = listOf(
             ShoppingItem("Milk", true),
-            ShoppingItem("Eggs", true),
+            ShoppingItem("Eggs", false),
             ShoppingItem("Bread", true),
             ShoppingItem("Rice", true)
         )
@@ -20,7 +20,7 @@ val shoppingLists = listOf(
         date = "Jan 14",
         items = listOf(
             ShoppingItem("Chips", true),
-            ShoppingItem("Juice", true)
+            ShoppingItem("Juice", false)
         )
     )
 )
