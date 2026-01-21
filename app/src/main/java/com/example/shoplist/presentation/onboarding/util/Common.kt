@@ -33,7 +33,7 @@ import com.example.shoplist.ui.theme.LightGreen
 //---------------Skip-----------------------
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Top(navHostController: NavHostController) {
+fun Top(onSkip:()->Unit) {
 
     TopAppBar(
         modifier = Modifier.fillMaxWidth(),
@@ -47,7 +47,7 @@ fun Top(navHostController: NavHostController) {
                 modifier = Modifier
                     .padding(end = 20.dp) // 👈 sirf content padding
                     .clickable {
-                        navHostController.navigate(Routes.Login)
+                       onSkip()
                     }
             )
         },

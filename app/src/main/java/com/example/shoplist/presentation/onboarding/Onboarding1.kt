@@ -37,8 +37,8 @@ import com.example.shoplist.ui.theme.LightBlack
 
 
 @Composable
-fun Onboarding1(navHostController: NavHostController) {
-    Scaffold(topBar = { Top(navHostController) }) {
+fun Onboarding1(onNext:()->Unit,onSkip:()->Unit) {
+    Scaffold(topBar = { Top(onSkip) }) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -70,7 +70,7 @@ fun Onboarding1(navHostController: NavHostController) {
             Dot1()
             Spacer(Modifier.height(35.dp))
             Bottom("Next", onClick = {
-                  navHostController.navigate(Routes.Onboarding2)
+                  onNext()
             })
 
         }

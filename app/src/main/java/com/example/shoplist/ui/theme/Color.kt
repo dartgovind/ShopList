@@ -12,6 +12,8 @@ val Pink40 = Color(0xFF7D5260)
 
 val BodyColor = Color(0xFF059669)
 
+val backgroundColor = Color(0xFFF6F7F9)
+
 val OffWhiteColor = Color(0xFFD1FAE5)
 
 val LightGreen = Color(0xFFD1FAE5)

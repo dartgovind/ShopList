@@ -56,7 +56,7 @@ fun SplashScreen(
     LaunchedEffect(isLoading) {
         if(isLoading){
             delay(4000)
-            navHostController.navigate(Routes.Onboarding1) {
+            navHostController.navigate(Routes.OnboardingPager) {
                 popUpTo(Routes.SplashScreen) { inclusive = true }
             }
 
@@ -95,7 +95,7 @@ fun SplashScreen(
         //--------Button Get Started-----------------
         Spacer(Modifier.height(50.dp))
         GetStarted({
-            navHostController.navigate(Routes.Onboarding1)
+            navHostController.navigate(Routes.OnboardingPager)
         })
 
     }

@@ -19,8 +19,8 @@ fun FrontList(lists: List<ShoppingList>) {
     HorizontalPager(
         state = pagerState,
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 8.dp),
-        pageSpacing = 16.dp
+        contentPadding = PaddingValues(horizontal = 3.dp),
+        pageSpacing = 18.dp
     ) { page ->
 
         val list = lists[page]

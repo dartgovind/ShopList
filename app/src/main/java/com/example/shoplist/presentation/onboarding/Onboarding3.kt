@@ -27,8 +27,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavHostController
-import com.example.shoplist.navigation.Routes
 import com.example.shoplist.presentation.onboarding.util.Bottom
 import com.example.shoplist.presentation.onboarding.util.BoxMain
 import com.example.shoplist.presentation.onboarding.util.Top
@@ -38,8 +36,8 @@ import com.example.shoplist.ui.theme.LightBlack
 
 
 @Composable
-fun Onboarding3(navHostController: NavHostController) {
-    Scaffold(topBar = { Top(navHostController) }) {
+fun Onboarding3(onFinish:()->Unit,onSkip:()->Unit) {
+    Scaffold(topBar = { Top(onSkip) }) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -71,7 +69,7 @@ fun Onboarding3(navHostController: NavHostController) {
             Dot3()
             Spacer(Modifier.height(35.dp))
             Bottom("Get Started", onClick = {
-              navHostController.navigate(Routes.Login)
+              onFinish()
             })
 
         }

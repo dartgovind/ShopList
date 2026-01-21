@@ -7,11 +7,7 @@ sealed class Routes {
     @Serializable
     object SplashScreen: Routes()
     @Serializable
-    object Onboarding1: Routes()
-    @Serializable
-    object Onboarding2: Routes()
-    @Serializable
-    object Onboarding3: Routes()
+    object OnboardingPager: Routes()
 
     @Serializable
     object Login: Routes()

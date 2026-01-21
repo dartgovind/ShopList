@@ -78,5 +78,7 @@ dependencies {
     implementation(libs.androidx.hilt.navigation.compose)
     //----------------UserPreferencesDataStore----------------
     implementation(libs.androidx.datastore.preferences)
+    //----------------HorizontalPager------------------------
+    implementation(libs.androidx.compose.foundation.v1101)
 
 }

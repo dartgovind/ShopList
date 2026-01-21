@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.shoplist.domain.model.ShoppingList
 import com.example.shoplist.ui.theme.BodyColor
+import com.example.shoplist.ui.theme.backgroundColor
 
 //---------------Progress Par Box------------------``
 @Composable//            Only One Shopping Details
@@ -43,7 +44,7 @@ fun ListDetail(list: ShoppingList) {
         modifier = Modifier
             .fillMaxWidth()
             .shadow(12.dp, RoundedCornerShape(24.dp))
-            .background(Color.White, RoundedCornerShape(24.dp))
+            .background(backgroundColor, RoundedCornerShape(24.dp))
             .padding(20.dp)
     ) {
 
@@ -53,7 +54,7 @@ fun ListDetail(list: ShoppingList) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Column {
-                Text(list.title, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                Text(list.title, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Color.Black)
                 Text(list.date, fontSize = 13.sp, color = Color.Gray)
             }
 
@@ -78,11 +79,11 @@ fun ListDetail(list: ShoppingList) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text("Progress")
+            Text("Progress", color = Color.Black)
             Text(
                 "$completed/$total items",
                 color = BodyColor,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
             )
         }
 

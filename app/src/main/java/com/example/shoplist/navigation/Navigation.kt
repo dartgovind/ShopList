@@ -15,6 +15,7 @@ import com.example.shoplist.presentation.home.Screen.HomeScreen
 import com.example.shoplist.presentation.onboarding.Onboarding1
 import com.example.shoplist.presentation.onboarding.Onboarding2
 import com.example.shoplist.presentation.onboarding.Onboarding3
+import com.example.shoplist.presentation.onboarding.util.OnboardingPager
 import com.example.shoplist.presentation.splash.SplashScreen
 
 @Composable
@@ -23,7 +24,7 @@ fun Navigation(){
     val authViewModel: AuthViewModel= hiltViewModel()
     val userPreferencesViewModel: UserPreferencesViewModel=hiltViewModel()
     val prefState by userPreferencesViewModel.state.collectAsState()
-    NavHost(navController = navHostController, startDestination = Routes.SplashScreen) {
+    NavHost(navController = navHostController, startDestination = Routes.Home) {
         composable<Routes.SplashScreen> {
 
             SplashScreen(
@@ -33,7 +34,7 @@ fun Navigation(){
 
                     val destination = when {
                         prefState.isLoggedIn -> Routes.Home
-                        prefState.isFirstTimeLogin -> Routes.Onboarding1
+                        prefState.isFirstTimeLogin -> Routes.OnboardingPager
                         else -> Routes.Login
                     }
 
@@ -45,16 +46,10 @@ fun Navigation(){
                 }
             )
         }
+        composable<Routes.OnboardingPager> {
+            OnboardingPager(navHostController)
+        }
 
-        composable <Routes.Onboarding1>{
-            Onboarding1(navHostController)
-        }
-        composable <Routes.Onboarding2>{
-            Onboarding2(navHostController)
-        }
-        composable <Routes.Onboarding3>{
-            Onboarding3(navHostController)
-        }
         composable <Routes.Login>{
             LoginScreen(navHostController,authViewModel,userPreferencesViewModel)
         }
@@ -62,7 +57,7 @@ fun Navigation(){
             SignUpScreen(navHostController,authViewModel,userPreferencesViewModel)
         }
         composable <Routes.Home>{
-            HomeScreen(navHostController)
+            HomeScreen()
         }
     }
 }

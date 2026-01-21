@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.sp
 import com.example.shoplist.domain.model.ShoppingList
 import com.example.shoplist.presentation.home.Component.AllDoneState
 import com.example.shoplist.presentation.home.Component.FrontList
+import com.example.shoplist.presentation.home.Screen.SearchBar
 import com.example.shoplist.ui.theme.BodyColor
 
 //-----------Header Section--------------------
@@ -74,7 +75,15 @@ fun HeaderSection(lists: List<ShoppingList>) {
                     )
                 }
             }
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(16.dp))
+            // 🔍 Header Search Bar (modern, clean)
+            SearchBar(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(46.dp)
+            )
+
+            Spacer(Modifier.height(16.dp))
             if (lists.isNotEmpty()) {
                 FrontList(lists)
             } else {
